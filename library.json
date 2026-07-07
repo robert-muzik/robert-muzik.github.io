@@ -1,0 +1,168 @@
+{
+	"albums": [
+		{
+			"title": "Music of the Great Sea",
+			"description": "A Mediterranean fusion journey where ancient traditions meet modern rhythms. This series explores the shared musical heritage of cultures surrounding the Mediterranean Sea, blending Turkish, Greek, Arabic, and Southern European influences into a cohesive sonic tapestry.",
+			"tracks": [
+				{ "title": "Akrukatha", "duration": 203, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Alaf Uqsa waUqsa", "duration": 199, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Aspan", "duration": 125, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Baklawa", "duration": 225, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Balkans of Levant", "duration": 200, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Busmin deShukka", "duration": 110, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Carusela", "duration": 169, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Exotica", "duration": 162, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Hazonnani beHassosra", "duration": 175, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Hedwetha daAssivu", "duration": 91, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Hillula kiDhqa Yauth", "duration": 107, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Kad Shimsha Nefakath", "duration": 211, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Khemar", "duration": 190, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Marakesh", "duration": 225, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Meraqqedin", "duration": 139, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Mitaqqav", "duration": 260, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Nafqutha Aspanya", "duration": 148, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Nissosin deMadneha", "duration": 226, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Pararam", "duration": 295, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Qalin Lemit'ar", "duration": 63, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Qassir", "duration": 189, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Tar'ei deMatha", "duration": 228, "model": "Suno", "version": "4.5-all" }
+			]
+		},
+		{
+			"title": "Metal of the East",
+			"description": "A vibrant fusion where metal meets Turkish boombap and Balkan rhythms, featuring dynamic call-and-response string arrangements with virtuosic oud and kanun melodies. The intricate texture blends harmonies with clean palm-muted metal guitar accents, all delivered through a tight, energetic mix that'll get your head nodding and your fingers itching. A full concept album created entirely with free AI tools. All tracks were generated from the exact same prompt, demonstrating how AI can produce cohesive, album-quality music when guided by consistent creative direction.",
+			"tracks": []
+		},
+		{
+			"title": "Mr. Dumble - Unhinged",
+			"description": "A tribute to the chaotic genius of Mr. Bungle's 1991 debut, this album embraces schizophrenic genre-collapse. Expect carnival melodies violently interrupted by metal brutality, ska rhythms, and surreal soundscapes - all delivered with raw, noisy production that challenges musical conventions.",
+			"tracks": [
+				{ "title": "Intro", "duration": 15, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Unhinged", "duration": 211, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Hocus Pocus", "duration": 99, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Stop", "duration": 163, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Espionage", "duration": 137, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Scratch", "duration": 140, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Welcome to the Show", "duration": 90, "model": "Suno", "version": "4.5-all" }
+			]
+		},
+		{
+			"title": "Accordeon of the Carpathians",
+			"description": "An exploration of Romanian 'Muzică de Petrecere' (Party Music). This album fuses traditional Eastern European rhythms (Sârba, Hora, Geampara) with a 'Reggae-inspired' backbeat. A series of virtuosic accordion performances with 'continuous,' breathless melodic runs.",
+			"tracks": [
+				{ "title": "Din Balcani", "duration": 127, "model": "Suno", "version": "5" },
+				{ "title": "Dincolo de Mare", "duration": 127, "model": "Suno", "version": "5" },
+				{ "title": "Dans", "duration": 255, "model": "Suno", "version": "5" },
+				{ "title": "Fluturaș", "duration": 142, "model": "Suno", "version": "5" },
+				{ "title": "Ghicitoare", "duration": 140, "model": "Suno", "version": "5" },
+				{ "title": "Hai la Masă", "duration": 106, "model": "Suno", "version": "5" },
+				{ "title": "Hora de Pahar", "duration": 147, "model": "Suno", "version": "5" },
+				{ "title": "Joc Dobrogean", "duration": 97, "model": "Suno", "version": "5" },
+				{ "title": "La Apus", "duration": 138, "model": "Suno", "version": "5" },
+				{ "title": "Club", "duration": 133, "model": "Suno", "version": "5" },
+				{ "title": "De Picior", "duration": 118, "model": "Suno", "version": "5" },
+				{ "title": "Cârciumă", "duration": 135, "model": "Suno", "version": "5" },
+				{ "title": "La Mișto", "duration": 118, "model": "Suno", "version": "5" },
+				{ "title": "Repezita", "duration": 168, "model": "Suno", "version": "5" },
+				{ "title": "Sârba de la Nuntă", "duration": 127, "model": "Suno", "version": "5" },
+				{ "title": "Circ", "duration": 125, "model": "Suno", "version": "5" }
+			]
+		},
+		{
+			"title": "Love of the Duduk",
+			"description": "Love of the Duduk is a contemplative journey through soundscapes that bridge ancient and modern. Centered around the soulful, woodwind cries of the duduk, the collection uses a consistent ensemble of low strings, oud, and harp to create an atmosphere of longing, heritage, and deep emotion. The transition from the grounded D minor tracks into the slightly more ethereal B minor tracks suggests a narrative arc of reflection, wandering, and eventual peace.",
+			"tracks": [
+				{ "title": "First Breath", "duration": 304, "model": "Suno", "version": "4.5-all" },
+				{ "title": "Shadows on the Sand", "duration": 215, "model": "Suno", "version": "5" },
+				{ "title": "Echoes", "duration": 322, "model": "Suno", "version": "5" },
+				{ "title": "The Weaver’s Song", "duration": 302, "model": "Suno", "version": "5" },
+				{ "title": "Sovereign", "duration": 242, "model": "Suno", "version": "5" },
+				{ "title": "Twilight Valley", "duration": 223, "model": "Suno", "version": "5" },
+				{ "title": "Infinite Quiet", "duration": 186, "model": "Suno", "version": "5" }
+			]
+		},
+		{
+			"title": "Smooth Friday",
+			"description": "Smooth Friday is a masterclass in functional elegance. It captures the specific, polished aesthetic of late-20th-century professional environments—places where music is meant to be felt rather than heard. The album leans into the 'liminal space' of the modern world, blending high-fidelity production with smooth jazz foundations. By using titles derived from abstract business terminology, the project transcends its 'hold music' origins, transforming into a sophisticated exploration of atmosphere, patience, and the quiet rhythms of the professional day.",
+			"tracks": [
+				{ "title": "High-Level Overview", "duration": 137, "model": "Suno", "version": "5" },
+				{ "title": "Deferred Maintenance", "duration": 205, "model": "Suno", "version": "5" },
+				{ "title": "Scalable Solutions", "duration": 306, "model": "Suno", "version": "5" },
+				{ "title": "In Neutral", "duration": 248, "model": "Suno", "version": "5" },
+				{ "title": "Best Practices", "duration": 202, "model": "Suno", "version": "5" },
+				{ "title": "Forward Integration", "duration": 178, "model": "Suno", "version": "5" },
+				{ "title": "Open Architecture", "duration": 195, "model": "Suno", "version": "5" },
+				{ "title": "Final Approval", "duration": 208, "model": "Suno", "version": "5" }
+			]
+		},
+		{
+			"title": "Desert Nights",
+			"description": "An outdoor night-party journey through dark electronic and trance, fused with the haunting depth of Middle Eastern instruments. From meditative downtempo to relentless psytrance, it evokes a desert rave from midnight to dawn.",
+			"tracks": [
+				{ "title": "Mirage", "duration": 241, "model": "Suno", "version": "5" },
+				{ "title": "Golden Hour", "duration": 267, "model": "Suno", "version": "5" },
+				{ "title": "Cipher in the Sand", "duration": 256, "model": "Suno", "version": "5" },
+				{ "title": "Breathing", "duration": 259, "model": "Suno", "version": "5" },
+				{ "title": "Chasing Dunes", "duration": 393, "model": "Suno", "version": "5" },
+				{ "title": "Black Sunshine", "duration": 372, "model": "Suno", "version": "5" },
+				{ "title": "Lost Horizon", "duration": 258, "model": "Suno", "version": "5" },
+				{ "title": "Ney of End of Time", "duration": 208, "model": "Suno", "version": "5" },
+				{ "title": "Hour before Nothing", "duration": 196, "model": "Suno", "version": "5" }
+			]
+		},
+		{
+			"title": "Drums and Spices",
+			"description": "A bright, daytime fusion of drum'n'bass energy and authentic Eastern folk melodies. Heavy on flutes, oud, percussion, and strings, it delivers hardcore Eastern party music without a trace of orientalist cliché—built for the pub, the street, and the afternoon dancefloor.",
+			"tracks": [
+				{ "title": "Volkanik Balkanik", "duration": 225, "model": "Suno", "version": "5" },
+				{ "title": "Sirens in the Pub", "duration": 242, "model": "Suno", "version": "5" },
+				{ "title": "Struggle", "duration": 265, "model": "Suno", "version": "5" },
+				{ "title": "Dabka Reflections", "duration": 198, "model": "Suno", "version": "5" },
+				{ "title": "Disoriented", "duration": 237, "model": "Suno", "version": "5" },
+				{ "title": "Fluid", "duration": 253, "model": "Suno", "version": "5" },
+				{ "title": "Game", "duration": 277, "model": "Suno", "version": "5" },
+				{ "title": "Ghosts", "duration": 267, "model": "Suno", "version": "5" },
+				{ "title": "Judgement", "duration": 305, "model": "Suno", "version": "5" },
+				{ "title": "Madhouse", "duration": 277, "model": "Suno", "version": "5" },
+				{ "title": "Retrospective", "duration": 204, "model": "Suno", "version": "5" },
+				{ "title": "Scream of Jackals", "duration": 288, "model": "Suno", "version": "5" },
+				{ "title": "Spaniard", "duration": 212, "model": "Suno", "version": "5" }
+			]
+		},
+		{
+			"title": "Abstract Virtuoso",
+			"description": "",
+			"tracks": [
+				{ "title": "Bullet Train", "duration": 155, "model": "Suno", "version": "5" },
+				{ "title": "Chainsaw Sub", "duration": 219, "model": "Suno", "version": "5" },
+				{ "title": "Chasing Scales", "duration": 263, "model": "Suno", "version": "5" },
+				{ "title": "Constant Shift", "duration": 185, "model": "Suno", "version": "5" },
+				{ "title": "Dreamscapes", "duration": 244, "model": "Suno", "version": "5" },
+				{ "title": "Fast move", "duration": 272, "model": "Suno", "version": "5" },
+				{ "title": "Flight", "duration": 255, "model": "Suno", "version": "5" },
+				{ "title": "Hopes", "duration": 175, "model": "Suno", "version": "5" },
+				{ "title": "Naranja", "duration": 129, "model": "Suno", "version": "5" },
+				{ "title": "Overdose", "duration": 205, "model": "Suno", "version": "5" },
+				{ "title": "Overtones", "duration": 208, "model": "Suno", "version": "5" },
+				{ "title": "Showing Off", "duration": 218, "model": "Suno", "version": "5" },
+				{ "title": "Smoothie", "duration": 214, "model": "Suno", "version": "5" },
+				{ "title": "Steady Climb", "duration": 221, "model": "Suno", "version": "5" },
+				{ "title": "Travel", "duration": 479, "model": "Suno", "version": "5" }
+			]
+		},
+		{
+			"title": "Sounds of Eden",
+			"description": "",
+			"tracks": [
+				{ "title": "Childhood Memories", "duration": 225, "model": "Suno", "version": "5" },
+				{ "title": "Hymn", "duration": 344, "model": "Suno", "version": "5" },
+				{ "title": "Not Afraid", "duration": 228, "model": "Suno", "version": "5" },
+				{ "title": "Old Traditions", "duration": 197, "model": "Suno", "version": "5" },
+				{ "title": "Remember", "duration": 164, "model": "Suno", "version": "5" },
+				{ "title": "Resolution", "duration": 114, "model": "Suno", "version": "5" },
+				{ "title": "Ticking", "duration": 138, "model": "Suno", "version": "5" },
+				{ "title": "Where the River splits", "duration": 212, "model": "Suno", "version": "5" }
+			]
+		}
+	]
+}
