@@ -114,7 +114,9 @@ section.info ul {
 	text-align: center;
 }
 
-
+section p,
+section ul {
+	margin: 1rem 0;
 
 #player h3, h4,
 #player div {
