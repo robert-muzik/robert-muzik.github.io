@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}MusicAI – Video Generator{% endblock %}
+{% block content %}
+<div>
+	<h1>All Songs</h1>
+	{% for album in albums %}
+	<section>
+		<h3>{{ album.title }}</h3>
+		{% for song in album.songs %}
+		<div>
+			<span>{{ song.title }} ({{ song.duration | mmss }})</span>
+			<a href="/generate_video/landscape/{{ song.uuid }}">Landscape</a>
+			<a href="/generate_video/landscape/{{ song.uuid }}/force">Landscape (force)</a>
+			<a href="/generate_video/vertical/{{ song.uuid }}">Vertical</a>
+			<a href="/generate_video/vertical/{{ song.uuid }}/force">Vertical (force)</a>
+			<a href="/sound/{{ song.uuid }}">Sound</a>
+		</div>
+		{% endfor %}
+	</section>
+	{% endfor %}
+</div>
+<nav>
+	<a href="/">Home</a>
+</nav>
+{% endblock %}

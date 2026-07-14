@@ -1,59 +1,87 @@
-import WaveSurfer from './wavesurfer/wavesurfer.esm.js';
+import WaveSurfer from '/wavesurfer/wavesurfer.esm.js';
 
-Handlebars.registerHelper('formatDuration', function(seconds) {
-	if (typeof seconds !== 'number' || isNaN(seconds)) return '';
-	const mins = Math.floor(seconds / 60);
-	const secs = Math.floor(seconds % 60);
-	return mins + ':' + secs.toString().padStart(2, '0');
-});
-
-class Album {
+export class Album {
 	constructor(title, description) {
 		this.title = title;
 		this.description = description;
-		this.tracks = [];
+		this.songs = [];
 	}
 }
 
-class Track {
-	constructor(title, duration, album, model, version) {
+export class Song {
+	constructor(title, samples, album, uuid, model, version) {
 		this.title = title;
-		this.duration = duration;
+		this.samples = samples;
+		this.duration = samples / 48000.0;
 		this.album = album;
+		this.uuid = uuid || '';
 		this.model = model;
 		this.version = version;
 	}
 }
 
-class Library {
-	constructor() {
-		this.albums = [];
-	}
-
-	async load() {
-		const response = await fetch('/library.json');
-		if (!response.ok) {
-			throw new Error(`Failed to fetch library data: ${response.statusText}`);
-		}
-		const json = await response.json();
-
-		this.albums = json.albums.map(albumData => {
-			const album = new Album(albumData.title, albumData.description);
-			album.tracks = albumData.tracks.map(trackData =>
-				new Track(
-					trackData.title,
-					trackData.duration,
-					album,
-					trackData.model,
-					trackData.version
-				)
-			);
-			return album;
-		});
+export class Sound {
+	constructor(song, start, end) {
+		this.song = song;
+		this.start = start;
+		this.end = end;
 	}
 }
 
-class LibraryDisplay {
+export class Library {
+	constructor() {
+		this.albums = [];
+		this.songs = [];
+		this.sounds = [];
+	}
+
+	async load() {
+		const songResponse = await fetch('/library.json');
+		if (!songResponse.ok) {
+			throw new Error(`Failed to fetch library data: ${songResponse.statusText}`);
+		}
+		const json = await songResponse.json();
+
+		this.albums = json.albums.map(albumData => {
+			const album = new Album(albumData.title, albumData.description);
+			album.songs = albumData.songs.map(songData => {
+				const song = new Song(
+					songData.title,
+					songData.samples,
+					album,
+					songData.uuid,
+					songData.model,
+					songData.version
+				);
+				this.songs.push(song);
+				return song;
+			});
+			return album;
+		});
+
+		try {
+			const soundResponse = await fetch('/sounds.json');
+			if (soundResponse.ok) {
+				const soundsData = await soundResponse.json();
+				this.sounds = soundsData.map(item => {
+					const song = this.songs.find(s => s.uuid === item.uuid);
+					if (song) {
+						return new Sound(song, item.start, item.end);
+					}
+					return null;
+				}).filter(s => s !== null);
+			}
+		} catch (e) {
+			this.sounds = [];
+		}
+	}
+
+	getSong(uuid) {
+		return this.songs.find(s => s.uuid === uuid) || null;
+	}
+}
+
+export class LibraryDisplay {
 	constructor(container) {
 		this.container = container;
 		const templateSource = document.getElementById('album-template').innerHTML;
@@ -65,13 +93,12 @@ class LibraryDisplay {
 	}
 }
 
-class Player {
+export class Player {
 	constructor(container, library) {
 		this.container = container;
 		this.library = library;
-		this.currentTrack = null;
+		this.currentSong = null;
 
-		// DOM elements
 		this.titleEl = container.querySelector('#player-track');
 		this.albumEl = container.querySelector('#player-album');
 		this.modelEl = container.querySelector('#player-model');
@@ -80,19 +107,17 @@ class Player {
 		this.imageEl = container.querySelector('#player-image');
 		this.timeEl = container.querySelector('#player-time');
 
-		// WaveSurfer setup
 		this.wavesurfer = WaveSurfer.create({
 			container: '#player-waveform',
 			height: 'auto',
-			waveColor: '#8b7a94',      // matches --subheading (violet)
-			progressColor: '#5e4b6b',  // matches --heading
+			waveColor: '#8b7a94',
+			progressColor: '#5e4b6b',
 			cursorColor: 'transparent',
 			barWidth: 2,
 			barRadius: 3,
 			responsive: true,
 		});
 
-		// Replace Audio events with WaveSurfer events
 		this.wavesurfer.on('finish', () => this._onEnded());
 		this.wavesurfer.on('ready', () => {
 			if (this._playOnReady) {
@@ -109,33 +134,30 @@ class Player {
 		this._rafId = null;
 	}
 
-	play(track) {
-		this.currentTrack = track;
+	play(song) {
+		this.currentSong = song;
 
-		// Static metadata
-		this.titleEl.textContent = track.title;
-		this.albumEl.textContent = track.album.title;
-		this.modelEl.textContent = track.model || '';
-		this.versionEl.textContent = track.version || '';
-		this.imageEl.src = '/' + track.album.title + '.png';
+		this.titleEl.textContent = song.title;
+		this.albumEl.textContent = song.album.title;
+		this.modelEl.textContent = song.model || '';
+		this.versionEl.textContent = song.version || '';
+		this.imageEl.src = '/gfx/' + song.album.title + '.png';
 
-		// Download link
-		const url = '/' + track.album.title + '/' + track.title + '.mp3';
+		const url = '/' + song.album.title + '/' + song.title + '.mp3';
 		this.downloadEl.href = url;
 		this.downloadEl.textContent = '📥';
 
-		// Load audio into WaveSurfer
 		this.wavesurfer.load(url);
-		this._playOnReady = true; // will auto‑play when ready
+		this._playOnReady = true;
 	}
 
 	togglePlay() {
-		if (!this.currentTrack) return;
+		if (!this.currentSong) return;
 		this.wavesurfer.playPause();
 	}
 
 	update() {
-		if (!this.currentTrack) return;
+		if (!this.currentSong) return;
 
 		const elapsed = this.wavesurfer.getCurrentTime();
 		const total = this.wavesurfer.getDuration();
@@ -161,72 +183,30 @@ class Player {
 		}
 	}
 
-	_nextTrack() {
-		if (!this.currentTrack) return null;
+	_nextSong() {
+		if (!this.currentSong) return null;
 
 		const albums = this.library.albums;
 		for (let i = 0; i < albums.length; i++) {
 			const album = albums[i];
-			const trackIndex = album.tracks.indexOf(this.currentTrack);
-			if (trackIndex === -1) continue;
+			const songIndex = album.songs.indexOf(this.currentSong);
+			if (songIndex === -1) continue;
 
-			// Next track in the same album
-			if (trackIndex + 1 < album.tracks.length) {
-				return album.tracks[trackIndex + 1];
+			if (songIndex + 1 < album.songs.length) {
+				return album.songs[songIndex + 1];
 			}
-			// First track of the next album
 			if (i + 1 < albums.length) {
-				return albums[i + 1].tracks[0] || null;
+				return albums[i + 1].songs[0] || null;
 			}
-			// End of library
 			return null;
 		}
 		return null;
 	}
 
 	_onEnded() {
-		const next = this._nextTrack();
+		const next = this._nextSong();
 		if (next) {
 			this.play(next);
 		}
 	}
 }
-
-// Helper to find a Track by album and track title
-function findTrack(library, albumTitle, trackTitle) {
-	const album = library.albums.find(a => a.title === albumTitle);
-	return album ? album.tracks.find(t => t.title === trackTitle) : null;
-}
-
-async function init() {
-	try {
-		const library = new Library();
-		await library.load();
-
-		const appDiv = document.getElementById('app');
-		const display = new LibraryDisplay(appDiv);
-		display.render({ albums: library.albums });
-
-		// Player setup
-		const playerContainer = document.getElementById('player');
-		const player = new Player(playerContainer, library);
-
-		// Delegate click events for track links
-		appDiv.addEventListener('click', (event) => {
-			const link = event.target.closest('a[data-track]');
-			if (!link) return;
-			event.preventDefault();
-
-			const albumTitle = link.dataset.album;
-			const trackTitle = link.dataset.track;
-			const track = findTrack(library, albumTitle, trackTitle);
-			if (track) {
-				player.play(track);
-			}
-		});
-	} catch (error) {
-		console.error('Error initializing library:', error);
-	}
-}
-
-document.addEventListener('DOMContentLoaded', init);

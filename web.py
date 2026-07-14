@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-	return send_file("library.html")
+	return send_file("index.html")
 
 @app.route("/<path:filename>")
 def catch_all(filename):

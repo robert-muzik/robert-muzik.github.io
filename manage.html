@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Manage Sound – {{ song.title }}{% endblock %}
+{% block content %}
+<h2>{{ song.title }}</h2>
+<div id="waveform"></div>
+
+<form method="POST" action="/save_sound/{{ song.uuid }}" id="sound-form">
+	<input type="hidden" name="start" id="start">
+	<input type="hidden" name="end" id="end">
+	<button type="submit">Save Loop</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+	import { Library } from '/library.js';
+	import { SoundEditor } from '/studio.js';
+
+	async function init() {
+		const library = new Library();
+		await library.load();
+
+		const uuid = "{{ song.uuid }}";
+		const song = library.getSong(uuid);
+		if (!song) return;
+
+		let sound = library.sounds.find(s => s.song.uuid === uuid);
+		if (!sound) {
+			sound = { song, start: 0, end: song.samples };
+		}
+
+		const container = document.getElementById('waveform');
+		const editor = new SoundEditor(container, sound);
+
+		const startInput = document.getElementById('start');
+		const endInput = document.getElementById('end');
+		startInput.value = sound.start;
+		endInput.value = sound.end;
+
+		editor.regions.on('region-updated', (region) => {
+			if (region === editor.loopRegion) {
+				const startSample = Math.round(region.start * 48000);
+				const endSample = Math.round(region.end * 48000);
+				startInput.value = startSample;
+				endInput.value = endSample;
+			}
+		});
+
+		window.addEventListener('resize', () => {
+			editor.update();
+		});
+
+		document.addEventListener('keydown', (e) => {
+			// Ignore if user is typing in an input field
+			if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+			if (e.key === '+' || e.key === '=') {
+				e.preventDefault();
+				editor.zoomIn();
+			} else if (e.key === '-') {
+				e.preventDefault();
+				editor.zoomOut();
+			}
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+			if (e.key === ' ') {
+				e.preventDefault();
+				editor.togglePlay();
+			}
+		});
+	}
+
+	document.addEventListener('DOMContentLoaded', init);
+</script>
+{% endblock %}

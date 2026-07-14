@@ -4,14 +4,14 @@
 	<meta charset="UTF-8">
 	<title>Robert AI – Library</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="library.css">
+	<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 	<div id="app"></div>
 
 
 <section class="info">
-<img src="/robert.png" alt="">
+<img src="/gfx/robert.png" alt="">
 <p>
 	This Miuzeek Colecshun is some fine piez of miuzeek.
 	Ther is from everthing — from meditativ duduk to loud metal skronk,
@@ -27,7 +27,7 @@
 	<li>Nano Banana — made all them album coverz</li>
 	<li>Midjourney — made me into a clay figurine with fake glasses</li>
 </ul>
-<img src="/qr.png" alt="">
+<img src="/gfx/qr.png" alt="">
 </section>
 
 
@@ -39,7 +39,7 @@
 			<span id="player-version"></span>
 			<a id="player-download" href="#" download> </a>
 		</div>
-		<img id="player-image" src="/blank.png" alt="">
+		<img id="player-image" src="/gfx/blank.png" alt="">
 		<div id="player-waveform"></div>
 		<div id="player-time"></div>
 	</div>
@@ -49,24 +49,69 @@
 			<section class="album">
 				<h2>{{title}}</h2>
 				<p>
-					<img class="cover" src="/{{title}}.png">
+					<img class="cover" src="/gfx/{{title}}.png">
 					{{description}}
 				</p>
-				<ul class="track-list">
-					{{#tracks}}
-						<li class="track">
+				<ul class="song-list">
+					{{#songs}}
+						<li class="song">
 							<a href="/{{../title}}/{{title}}.mp3"
 								 data-album="{{../title}}"
-								 data-track="{{title}}">{{title}}</a>
+								 data-song="{{title}}">{{title}}</a>
 							<span class="duration">{{formatDuration duration}}</span>
 						</li>
-					{{/tracks}}
+					{{/songs}}
 				</ul>
 			</section>
 		{{/albums}}
 	</script>
 
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
-	<script type="module" src="library.js"></script>
+	<script type="module">
+		import { Library, LibraryDisplay, Player } from '/library.js';
+
+		Handlebars.registerHelper('formatDuration', function(seconds) {
+			if (typeof seconds !== 'number' || isNaN(seconds)) return '';
+			const mins = Math.floor(seconds / 60);
+			const secs = Math.floor(seconds % 60);
+			return mins + ':' + secs.toString().padStart(2, '0');
+		});
+
+		function findSong(library, albumTitle, songTitle) {
+			const album = library.albums.find(a => a.title === albumTitle);
+			return album ? album.songs.find(s => s.title === songTitle) : null;
+		}
+
+		async function init() {
+			try {
+				const library = new Library();
+				await library.load();
+
+				const appDiv = document.getElementById('app');
+				const display = new LibraryDisplay(appDiv);
+				display.render({ albums: library.albums });
+
+				const playerContainer = document.getElementById('player');
+				const player = new Player(playerContainer, library);
+
+				appDiv.addEventListener('click', (event) => {
+					const link = event.target.closest('a[data-song]');
+					if (!link) return;
+					event.preventDefault();
+
+					const albumTitle = link.dataset.album;
+					const songTitle = link.dataset.song;
+					const song = findSong(library, albumTitle, songTitle);
+					if (song) {
+						player.play(song);
+					}
+				});
+			} catch (error) {
+				console.error('Error initializing library:', error);
+			}
+		}
+
+		document.addEventListener('DOMContentLoaded', init);
+	</script>
 </body>
 </html>
